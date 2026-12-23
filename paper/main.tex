@@ -1,0 +1,240 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm,top=1.9cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,pgfplots}
+\pgfplotsset{compat=1.16}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cG}{\mathcal G}\newcommand{\tfr}[2]{{\textstyle\frac{#1}{#2}}}\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Q}{Q_{+}}\newcommand{\dd}[2]{\frac{d #1}{d #2}}
+\emergencystretch=1.5em
+\title{\vspace{-8mm}The one-loop flow of projectable Ho\v{r}ava gravity in 3+1 dimensions:\\all its fixed points, and its end at $\lambda=1$}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Barvinsky, Kurov and Sibiryakov computed the one-loop beta functions of the marginal couplings of projectable Ho\v{r}ava gravity in $3+1$ dimensions and studied their flow numerically. We take these beta functions as printed and prove three statements about them, with computer assistance. (1) The lists of fixed points are complete: eight points at $\lambda=\infty$ and five at finite $\lambda$ in the unitary region, all five with $0<\lambda<1/3$. In particular there is no fixed point at finite $\lambda>1$. (2) The flow is singular at $\lambda=1$, but in rescaled couplings it extends to $\lambda=1$ and has an attracting end point there. On an open set of trajectories, towards the infrared, $u_s\to0.0021255$, the cubic couplings grow like $v_1\sim(\lambda-1)^{-5/2}$, $v_2\sim(\lambda-1)^{-3/2}$, $v_3\sim(\lambda-1)^{-1}$, and the gravitational coupling $\cG$ of these authors grows like $(\lambda-1)^{-0.27415}$. (3) A family of trajectories that leave the asymptotically free fixed point A ends there. The leading-order law of the literature, in which $u_s$ and $\cG$ go to zero, is not the limit of these trajectories; its part for $u_s$ and $v_a$ is not the limit of any trajectory. On the trajectory that leaves the fixed point B the formulas from which this law is read off describe $u_s$ and $\cG$ to about ten per cent between $\lambda-1=10^{-2}$ and $10^{-6}$ (a numerical comparison), and their authors note that the assumption behind them is not guaranteed. The one-loop approximation fails before $\lambda=1$ is reached, so (2) and (3) are statements about these equations and not predictions of the theory. Pure gravity, marginal operators only.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The flow}
+Ho\v{r}ava gravity \cite{Ho} gives up Lorentz invariance at short distances in order to have a unitary and power-counting renormalizable theory of gravity. In the projectable version the lapse depends on time only. In $3+1$ dimensions its action is
+\begin{align*}S&=\frac1{2G}\int dt\,d^3x\sqrt\gamma\,\bigl(K_{ij}K^{ij}-\lambda K^2-V\bigr),\\ V&=\nu_1R^3+\nu_2RR_{ij}R^{ij}+\nu_3R^i_jR^j_kR^k_i+\nu_4\nabla_iR\nabla^iR+\nu_5\nabla_iR_{jk}\nabla^iR^{jk}\end{align*}
+plus relevant terms, which are left out here as in the papers on the flow. The theory is unitary for $\lambda<1/3$ or $\lambda>1$. The essential couplings are \cite{BKS1}
+\[\cG=\frac G{\sqrt{\nu_5}},\qquad \lambda,\qquad u_s=\sqrt{\frac{(1-\lambda)(8\nu_4+3\nu_5)}{(1-3\lambda)\,\nu_5}}\,,\qquad v_a=\frac{\nu_a}{\nu_5}\quad(a=1,2,3).\]
+We write $u$ for $u_s>0$. Barvinsky, Kurov and Sibiryakov \cite{BKS1} computed the beta functions at one loop. With $k$ the momentum scale and $\beta_g=dg/d\ln k$ they are
+\begin{align}
+\beta_\lambda&=\frac{\cG}{120\pi^2(1-\lambda)(1+u)u}\bigl[27(1-\lambda)^2+3u(11-3\lambda)(1-\lambda)-2u^2(1-3\lambda)^2\bigr],\label{bl}\\
+\beta_{\cG}&=\frac{\cG^2}{26880\pi^2(1-\lambda)^2(1-3\lambda)^2(1+u)^3u^3}\sum_{n=0}^7u^nP^{\cG}_n,\nonumber\\
+\beta_\chi&=\frac{A_\chi\,\cG}{26880\pi^2(1-\lambda)^3(1-3\lambda)^3(1+u)^3u^5}\sum_{n=0}^9u^nP^\chi_n,\label{bx}
+\end{align}
+for $\chi=u_s,v_1,v_2,v_3$ with $A_{u_s}=u(1-\lambda)$, $A_{v_1}=1$, $A_{v_2}=A_{v_3}=2$. The $P_n$ are polynomials in $\lambda,v_1,v_2,v_3$ with integer coefficients, printed in Appendix A.2 of \cite{BKS1}. Since $\cG$ is only a factor, the trajectories in the space of $(\lambda,u,v_a)$ do not depend on it. At $\lambda=\infty$ the functions $\beta_\chi/\cG$ have finite limits, and $\lambda=\infty$ is an invariant set.
+
+\emph{What was known.} In \cite{BKS1} four fixed points at finite $\lambda$ and eight at $\lambda=\infty$ were found numerically, with the remark that there is no firm proof that there are none at $\lambda>1$ and that it is not known whether the tables are exhaustive. In \cite{BKS2,BKS3} the search was extended. A fifth point at finite $\lambda$ was added, and the authors present ``strong numerical evidence that no other fixed points exist''. They also found that one asymptotically free point, called A, is the start of a trajectory at $\lambda=\infty$ that ends at another point, B, and of trajectories that pass near B and then go to $\lambda\to1^+$ or $\lambda\to1/3^-$. For $\lambda\to1^+$ Appendix C of \cite{BKS3} keeps the leading term of the Laurent series of $\beta_g/\beta_\lambda$ at $\lambda=1$ and derives
+\begin{equation}\label{lo}
+u_s\propto(\lambda-1)^{241/448},\qquad v_a\propto(\lambda-1)^{-1},\qquad \cG\propto(\lambda-1)^{17/448}
+\end{equation}
+(eqs.\ (40) and (39) there). Footnote 16 of \cite{BKS3} says that the dominance of the leading terms is not guaranteed, since subleading terms can be enhanced by the other couplings. The abstracts of \cite{BKS2,BKS3} say that $\cG$ vanishes in the infrared limit.
+
+\subsection{Results}
+All statements are about the functions \eqref{bl}, \eqref{bx} as printed in \cite{BKS1}. A \emph{fixed point} is a zero of $\beta_\lambda/\cG$ and all $\beta_\chi/\cG$ at finite real $u>0$, $v_a$ and $\lambda\in(-\infty,\frac13)\cup(1,\infty)$, or a zero of all $\beta_\chi/\cG$ at $\lambda=\infty$.
+
+\begin{theorem}[fixed points; computer-assisted]\label{FP}
+There are exactly eight fixed points at $\lambda=\infty$, the ones of Table 2 of \cite{BKS1}, and exactly five at finite $\lambda$, the ones of Table~I of \cite{BKS3}. The five have $0<\lambda<\frac13$. So there is none at finite $\lambda>1$ and none at $\lambda\le0$.
+\end{theorem}
+
+\begin{theorem}[the end at $\lambda=1$; computer-assisted]\label{E}
+Let $s=\lambda-1>0$, $\sigma=\sqrt s$ and
+\[v_1=X\,s^{-5/2},\qquad v_2=Y\,s^{-3/2},\qquad v_3=z\,s^{-1}.\]
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(i)] In the coordinates $(\sigma,u,X,Y,z)$ with $u>0$ the flow, written with $\ln s$ as parameter, is analytic up to and including $\sigma=0$.
+\item[(ii)] On $\sigma=0$ it has the zeros $Q_\pm=(u_*,\pm X_*,\pm Y_*,z_*)$ with
+\begin{align*}u_*&=0.002125534455348\ldots,&X_*&=2.78464741057\ldots\cdot10^{-12},\\ Y_*&=2.30806487984\ldots\cdot10^{-5},&z_*&=0.04940443285325\ldots\end{align*}
+The linearised flow at $Q_\pm$ has the eigenvalues $0.16207\ldots\pm0.83874\ldots i$, $0.73699\ldots$, $1.89219\ldots$ and, for $\sigma$, $\frac12$. All have positive real part, so $Q_\pm$ attract as $s$ decreases to $0$, that is, towards the infrared.
+\item[(iii)] Hence there is a non-empty open set of couplings from which, towards the infrared, $\lambda\to1^+$ and
+\[u_s\to u_*,\quad\ v_3\sim\frac{z_*}{\lambda-1},\quad\ v_2\sim\pm\frac{Y_*}{(\lambda-1)^{3/2}},\quad\ v_1\sim\pm\frac{X_*}{(\lambda-1)^{5/2}},\quad\ \cG\sim C\,(\lambda-1)^{\kappa},\]
+with $C>0$ and $\kappa=-0.27414728844560\ldots$. So $\cG$ diverges. The value $\lambda=1$ is reached at a finite positive momentum scale.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}\label{N}
+Let $C>0$ and real numbers $c_1,c_2,c_3$ with $(c_2,c_3)\ne(0,0)$ be given. No trajectory satisfies $u_s\sim C(\lambda-1)^{241/448}$ and $v_a=(c_a+o(1))/(\lambda-1)$, $a=1,2,3$, as $\lambda\to1^+$.
+\end{theorem}
+So the first two laws in \eqref{lo}, taken together, are not the limit of any trajectory, whatever the constants are. The third, derived from the same approximation, fails on the open set of Theorem~\ref{E}. We do not claim that it fails for every trajectory.
+
+\begin{theorem}[from A to $\Q$; computer-assisted]\label{AB}
+There is a trajectory in the plane $\lambda=\infty$ from the fixed point A to the fixed point B. The trajectory that leaves B towards $\lambda<\infty$, $\lambda>1$, ends at $\Q$. In consequence, all trajectories that leave A sufficiently close to the first one, with $1<\lambda<\infty$, end at $\Q$: along them $\cG$ grows without bound as $\lambda\to1^+$.
+\end{theorem}
+
+\subsection{What this means, and what it does not mean}\label{mean}
+Theorem~\ref{FP} turns the numerical classification into a theorem. For the ultraviolet behaviour it confirms the picture of \cite{BKS1,BKS3}: among the points at $\lambda=\infty$, three are asymptotically free and attractive along $\lambda$, and nothing was overlooked at $\lambda>1$.
+
+Theorems~\ref{E} to~\ref{AB} concern the opposite end. They differ from \eqref{lo} only very close to $\lambda=1$. On the trajectory from B, which the trajectories from A follow, the exponent of $\cG$ becomes negative at $\lambda-1\approx1.0\cdot10^{-7}$ (numerical, Section~\ref{num}). All results of \cite{BKS2,BKS3} at larger $\lambda-1$ are untouched. This includes the flow from A to $\lambda=O(1)$ and the hierarchy between the Planck mass and the scale of Lorentz violation, for which $\cG$ is taken at $\lambda=1.01$.
+
+The end point is not a prediction of the theory, for three reasons that we discuss in Section~\ref{valid}. The one-loop approximation fails near $\lambda=1$ on all these trajectories. For a small $\cG$ the region near $\lambda=1$ is reached only after an enormous range of scales: from $\lambda=1.01$ to $\lambda=1$ it is about $0.01/\cG(1.01)$ in $\ln k$. And relevant operators, which are left out, change the flow at low momenta. The authors of \cite{BKS3} make the first and the third point themselves. What the theorems show is a property of the one-loop equations: on these trajectories the decrease of $\cG$ towards the infrared is transient.
+
+\section{The end at $\lambda=1$}\label{end}
+\subsection{The limiting field}
+With $s=\lambda-1$ put $D=27s^2-3us(8-3s)-2u^2(2+3s)^2$. Then \eqref{bl} is $\beta_\lambda=-\cG D/(120\pi^2s(1+u)u)$. At $s=0$, $D=-8u^2$, so for small $s$
+\begin{equation}\label{bl1}\beta_\lambda=\frac{\cG\,u}{15\pi^2(1+u)\,s}\,(1+O(s))>0,\end{equation}
+and $\lambda$ decreases to 1 in the infrared. Dividing \eqref{bx} by \eqref{bl} gives, with $S_\chi=\sum u^nP_n^\chi$ and $q=224(2+3s)^3(1+u)^2u^4D$,
+\begin{equation}\label{ds}
+\dd{u}{\ln s}=\frac{u\,S_{u_s}}q,\qquad \dd{v_1}{\ln s}=-\frac{S_{v_1}}{s\,q},\qquad \dd{v_a}{\ln s}=-\frac{2S_{v_a}}{s\,q}\ (a=2,3),\qquad \dd{\ln\cG}{\ln s}=-\frac{(2+3s)u^2S_{\cG}}q .
+\end{equation}
+\begin{lemma}\label{reg} After the substitution of Theorem~\ref{E} the lowest power of $s$ in $S_{u_s},S_{v_1},S_{v_2},S_{v_3},S_{\cG}$ is $s^0,s^{-3/2},s^{-1/2},s^0,s^0$. At $\sigma=0$ the flow is, with a prime for $d/d\ln s$,
+\begin{align}
+u'&=\frac{u(241+17u)}{448}-\frac{243}{896}(1+u)z^2-\frac{58240+184960u+29312u^2+105344u^3}{14336\,(1+u)^2u^2}\,Y^2-\frac{225}2\,\frac{(1+u)X^2}{u^5},\nonumber\\
+z'&=z+(1+u)\Bigl(\frac{17z}{224}-\frac1{28}-\frac{135z^3}{448u}\Bigr)-\frac{12\,Y^2}{7(1+u)u^2}-\frac{(46-88u+64u^2)\,Y^2z}{7(1+u)^2u^2},\nonumber\\
+Y'&=\tfr32Y+(1+u)\Bigl(\frac{17Y}{224}-\frac{621\,Yz^2}{448u}+\frac{3X}{4u^2}\Bigr)-\frac{(52-79u+67u^2)\,Y^3}{7(1+u)^2u^2}-\frac{36(1+2u)XY^2}{(1+u)u^4},\label{lim}\\
+X'&=\tfr52X+(1+u)\Bigl(\frac{17X}{224}-\frac{15\,Y^3}{16u}-\frac{243\,Xz^2}{448u}-\frac{810\,X^3}{u^6}\Bigr)-\frac{(10-142u+46u^2)\,XY^2}{7(1+u)^2u^2},\nonumber\\
+(\ln\cG)'&=\frac{17(1+u)}{448}-\frac{243(1+u)z^2}{896\,u}-\frac{(5-71u+23u^2)\,Y^2}{7(1+u)^2u^2}.\nonumber
+\end{align}
+\end{lemma}
+\begin{proof} This is an exact expansion of the 3143 printed coefficients. It is done by two separately written programs, and the second one compares the result with \eqref{lim}.\end{proof}
+Since $q=-14336(1+u)^2u^6$ at $s=0$, $q$ is not zero near $\sigma=0$, and Theorem~\ref{E}(i) follows. The system is unchanged under $(\sigma,X,Y)\to-(\sigma,X,Y)$, because all powers of $s$ in the $S$ are integers before the substitution. This maps $\Q$ to $Q_-$.
+
+If one sets $v_a=0$ in $S_{u_s}$ and $S_{\cG}$, only the first terms in $u'$ and $(\ln\cG)'$ remain. They are the origin of the numbers $241/448$ and $17/448$ in \eqref{lo}, and the constant $\frac1{28}$ in $z'$ is the coefficient of $v_3$ in \cite{BKS3}. The other terms are quadratic in $v_a$. When $v_a\sim1/s$, the term with $z^2$ contributes to $u'/u$ at the order $1/u$, and the term with $Y^2$ at the order $s/u^3$. For $u\sim s^{241/448}$ both grow as $s\to0$. This is an enhancement of the kind that footnote~16 of \cite{BKS3} mentions.
+
+\subsection{Proof of Theorem~\ref{E}}
+(ii) Two programs verify that \eqref{lim} has exactly one zero in the box of half width $10^{-8},10^{-17},10^{-10},10^{-7}$ around the given $(u_*,X_*,Y_*,z_*)$. They use Krawczyk's test, one with ball arithmetic \cite{Jo} and one with intervals of rational numbers. Both check the Hurwitz conditions for the characteristic polynomial of the linearisation, so all four eigenvalues have positive real part. The fifth is $\frac12$, since $\sigma'=\sigma/2$ and $\sigma=0$ is invariant.
+
+(iii) Let $\ell=\ln s\to-\infty$. A zero at which all eigenvalues of the linearisation have positive real part attracts for $\ell\to-\infty$ all points of a neighbourhood, with an error $O(s^c)$ for some $c>0$. The points of this neighbourhood with $\sigma>0$ form an open set of couplings. The first four laws follow. The right-hand side of the last equation in \eqref{ds} is analytic near $\Q$ and equals $\kappa$ at $\Q$, so $d\ln\cG/d\ell=\kappa+O(s^c)$ and $\ln\cG-\kappa\ln s$ converges. The programs enclose $\kappa$. Finally, by \eqref{bl1}, $d\ln k=ds/\beta_\lambda=15\pi^2(1+u)\,s\,ds\,(1+O(s))/(\cG u)$, which is a constant times $s^{1-\kappa}ds\,(1+o(1))$. The integral converges at $s=0$.\qed
+
+\subsection{Proof of Theorem~\ref{N}}
+Let $a=241/448$ and suppose such a trajectory exists. In $S_{u_s}/u^6$ insert $\lambda=1+s$, $u\sim Cs^a$, $v_a\sim c_a/s$. A term $s^ju^nv_1^{e_1}v_2^{e_2}v_3^{e_3}$ of $S_{u_s}$ gives the order $s^{\,j-e_1-e_2-e_3+a(n-6)}$. The lowest order that occurs is $s^{1-3a}=s^{-275/448}$, and it comes from three terms of $S_{u_s}$ only:
+\[s^3u^3\bigl(58104\,v_3^2+115584\,v_2v_3+58240\,v_2^2\bigr).\]
+The next order is $s^{-241/448}$. The form in brackets is positive definite, since $115584^2-4\cdot58104\cdot58240=-176246784<0$. As $s/u\to0$, we have $q\sim-14336u^6$ and by \eqref{ds}
+\[\dd{\ln u}{\ln s}=-\frac{58104c_3^2+115584c_2c_3+58240c_2^2+o(1)}{14336\,C^3}\;s^{-275/448}\longrightarrow-\infty .\]
+But $\ln u=a\ln s+\ln C+o(1)$ implies that $\ln u/\ln s\to a$, a contradiction.\qed
+
+\section{Where the difference becomes visible}\label{num}
+This section is numerical. Table~\ref{T} shows the trajectory that leaves B, integrated with a Runge--Kutta method. The trajectories from A follow it closely \cite{BKS3}. It is compared with the formulas (C3) to (C5) of \cite{BKS3}, that is
+\[u_s=\tfr{241}{17}\,C\,s^{241/448}(1+C\,s^{241/448}),\qquad \cG=C_{\cG}\,(s^{17/448}+C\,s^{129/224}),\qquad s\,v_a\to(\tfr1{224},\tfr3{112},\tfr1{28}),\]
+with the value $C=2.98$ given there and $C_{\cG}$ fitted at $\lambda=1.01$. For $s\,v_a$ we compare with the limit only. Formula (C5) has in addition the factor $1+30.7\,C\,s^{241/448}$, which is $1.19$ at $s=10^{-5}$ and $1.05$ at $s=10^{-6}$, and a constant of integration.
+\begin{table}[h]\centering\small
+\begin{tabular}{r|rr|rrr|rrr}
+$\lambda-1$&$u_s$&ratio to (C3)&$224\,sv_1$&$(112/3)\,sv_2$&$28\,sv_3$&$\cG/\cG(1.01)$&ratio to (C4)&$d\ln\cG/d\ln s$\\\hline
+$10^{-2}$&$4.732$&$1.07$&$-16.90$&$2.78$&$5.91$&$1.000$&$1.00$&$+0.177$\\
+$10^{-3}$&$1.172$&$1.06$&$3.09$&$2.47$&$2.55$&$0.763$&$0.97$&$+0.077$\\
+$10^{-4}$&$0.3244$&$1.07$&$2.08$&$1.48$&$1.44$&$0.665$&$0.97$&$+0.047$\\
+$10^{-5}$&$0.0934$&$1.08$&$1.68$&$1.13$&$1.09$&$0.605$&$0.98$&$+0.037$\\
+$10^{-6}$&$0.0275$&$1.10$&$2.21$&$1.06$&$0.98$&$0.562$&$0.99$&$+0.026$\\
+$10^{-7}$&$0.0084$&$1.16$&$5.23$&$1.22$&$0.97$&$0.542$&$1.05$&$-0.001$\\
+$10^{-8}$&$0.0029$&$1.40$&$28.35$&$2.04$&$1.02$&$0.588$&$1.24$&$-0.085$\\
+$10^{-9}$&$0.0015$&$2.52$&$1106$&$9.00$&$1.22$&$0.890$&$2.05$&$-0.299$\\
+$10^{-10}$&$0.0022$&$12.35$&$1.2\cdot10^{6}$&$120$&$1.52$&$2.070$&$5.21$&$-0.332$\\
+$10^{-11}$&$0.0025$&$48.63$&$3.7\cdot10^{7}$&$318$&$1.36$&$3.741$&$10.27$&$-0.220$\\
+$10^{-12}$&$0.0020$&$134$&$3.5\cdot10^{8}$&$669$&$1.33$&$6.472$&$19.39$&$-0.270$\\
+\hline
+\end{tabular}
+\caption{The trajectory from B (numerical). In columns 4 to 6 the printed limit is 1; in the last column it is $17/448=0.038$.}\label{T}
+\end{table}
+
+Down to $10^{-6}$ the formulas of \cite{BKS3} describe $u_s$ to about ten per cent and $\cG$ to about three per cent. The products $s\,v_2$ and $s\,v_3$ come within ten per cent of their printed limits at $10^{-6}$. The product $s\,v_1$ does not: it is smallest near $10^{-5}$, at $1.7$ times its limit, and grows again. The local exponent of $\cG$ passes through $17/448$ near $10^{-5}$ and through zero, at the minimum of $\cG$, at $\lambda-1\approx1.0\cdot10^{-7}$, where $\cG\approx0.54\,\cG(1.01)$. At $10^{-8}$ the value of $\cG$ differs from (C4) by a quarter, at $10^{-9}$ by a factor of two (Figure~\ref{F}). The approach to $\Q$ is slow and oscillating, because the real part of the leading eigenvalue is only $0.162$. These positions do not depend on $\cG$, since the trajectories in $(\lambda,u,v_a)$ do not. The comparison of the formulas with numerical solutions in \cite{BKS3} is shown for $10^{-3}<\lambda-1<10^{-1}$, and the text says that much smaller values are difficult to reach numerically.
+\begin{figure}[h]\centering
+\begin{tikzpicture}\begin{axis}[width=11cm,height=5.2cm,xlabel={$\log_{10}(\lambda-1)$},ylabel={$\ln\,[\cG/\cG(1.01)]$},x dir=reverse,xmin=-12,xmax=-2,ymin=-1.3,ymax=2,legend pos=north west,legend style={font=\small,draw=none},grid=major,grid style={gray!25}]
+\addplot[thick] coordinates {(-2.00,0.000)(-2.25,-0.091)(-2.50,-0.163)(-2.75,-0.222)(-3.00,-0.271)(-3.25,-0.312)(-3.50,-0.347)(-3.75,-0.379)(-4.00,-0.407)(-4.25,-0.434)(-4.50,-0.458)(-4.75,-0.481)(-5.00,-0.503)(-5.25,-0.523)(-5.50,-0.542)(-5.75,-0.560)(-6.00,-0.576)(-6.25,-0.590)(-6.50,-0.602)(-6.75,-0.609)(-7.00,-0.612)(-7.25,-0.608)(-7.50,-0.595)(-7.75,-0.571)(-8.00,-0.531)(-8.25,-0.471)(-8.50,-0.386)(-8.75,-0.269)(-9.00,-0.116)(-9.25,0.075)(-9.50,0.295)(-9.75,0.522)(-10.00,0.728)(-10.25,0.904)(-10.50,1.056)(-10.75,1.191)(-11.00,1.319)(-11.25,1.447)(-11.50,1.578)(-11.75,1.717)(-12.00,1.868)};\addlegendentry{one-loop flow (numerical)}
+\addplot[thick,dashed] coordinates {(-2.0,0.0000)(-2.5,-0.1406)(-3.0,-0.2407)(-3.5,-0.3161)(-4.0,-0.3773)(-4.5,-0.4305)(-5.0,-0.4794)(-5.5,-0.5259)(-6.0,-0.5711)(-6.5,-0.6156)(-7.0,-0.6597)(-7.5,-0.7036)(-8.0,-0.7474)(-8.5,-0.7912)(-9.0,-0.8349)(-9.5,-0.8786)(-10.0,-0.9223)(-10.5,-0.9660)(-11.0,-1.0097)(-11.5,-1.0534)(-12.0,-1.0971)};\addlegendentry{(C4) of \cite{BKS3}}
+\end{axis}\end{tikzpicture}
+\caption{The gravitational coupling on the trajectory from B. The infrared is on the right.}\label{F}
+\end{figure}
+
+\section{Is one loop enough near $\lambda=1$?}\label{valid}
+No. By \eqref{bl1}, the change of $\ln(\lambda-1)$ per unit of $\ln k$ is
+\[\rho=\frac{\cG\,u}{15\pi^2(1+u)\,(\lambda-1)^2}\,(1+O(\lambda-1)).\]
+Since $d\ln v_a/d\ln s$ and $d\ln\cG/d\ln s$ stay bounded near $\Q$, the couplings $v_a$ and $\cG$ run at rates of the same size, and $\rho$ diverges at $\lambda\to1$ on all trajectories of Theorem~\ref{E}. A small $\rho$ is a necessary condition for the one-loop equations, not a sufficient one.
+
+A heuristic estimate points to the same combination. The Ricci scalar of a transverse traceless perturbation vanishes at linear order, so the lowest vertex of $\nu_1R^3$ has three scalar modes, the one of $\nu_2RR_{ij}R^{ij}$ at least one, and the one of $\nu_3R^i_jR^j_kR^k_i$ need have none. The quadratic action of the scalar mode has the factor $(1-3\lambda)/(1-\lambda)\approx2/s$. A scalar mode of unit normalisation therefore carries a factor $\sqrt{\cG s}$, and a tensor mode $\sqrt{\cG}$. The three vertices have the strengths $\sqrt{\cG}\,v_1s^{3/2}$, $\sqrt{\cG}\,v_2s^{1/2}$ and $\sqrt{\cG}\,v_3$. With the exponents of Theorem~\ref{E} all three are proportional to $\sqrt{\cG}/s$. So the growth of $v_1$ and $v_2$ is what makes the three cubic interactions equally strong, and the loop factor is of the order of $\cG/s^2$, like $\rho$. It diverges also if $\cG$ followed \eqref{lo}. This agrees with the conclusion of \cite{BKS3} that the theory becomes strongly coupled too close to $\lambda=1$.
+
+In numbers, on the trajectory of Table~\ref{T} (numerical): $\rho\approx58\,\cG(1.01)$ at $\lambda=1.01$ and $\rho\approx3\cdot10^{9}\,\cG(1.01)$ at $\lambda-1=10^{-7}$. In \cite{BKS3} typical trajectories have $\cG(1.01)\sim10^{-20}$, and the largest value found there with fine tuning is $10^{-5}$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item For $\cG(1.01)=10^{-20}$ the rate $\rho$ reaches 1 at $\lambda-1\approx9\cdot10^{-13}$. There is a window, $10^{-12}\lesssim\lambda-1\lesssim10^{-7}$, in which the running is slow and the equations already differ from \eqref{lo}. But the change of $\ln k$ from $\lambda=1.01$ to $\lambda=1$ is about $0.01/\cG(1.01)=10^{18}$, while the scales between the Planck length and the present Hubble radius span about 140. In an observable range of scales $\lambda$ practically does not move, and nothing of Theorem~\ref{E} is reached.
+\item For $\cG(1.01)=10^{-5}$ the rate $\rho$ reaches 1 at $\lambda-1\approx10^{-4}$, before the difference becomes visible. The one-loop equations cannot be used there. In general the window exists only for $\cG(1.01)\ll3\cdot10^{-10}$.
+\end{itemize}
+At low momenta relevant operators cut off the flow \cite{BKS3}. They are not included here.
+
+We add two remarks. In flat space the frequency of the scalar mode at high momentum contains $u_s$ but not $v_1,v_2,v_3$. So this mode stays regular at $\Q$, where $u_s\to u_*>0$, and the growth of $v_a$ is a growth of interactions, not an instability of the free modes. And ``$\cG$ diverges'' refers to the coupling $\cG=G/\sqrt{\nu_5}$ of \cite{BKS1}; another combination, such as $\cG(\lambda-1)^{1/2}$, tends to zero.
+
+\section{The list of fixed points}\label{fp}
+\subsection{Four equations in one parameter}
+\begin{lemma}\label{par} Let $u>0$. The solutions of $\beta_\lambda/\cG=0$ with $\lambda\in(-\infty,\frac13)\cup(1,\infty)$ are the points
+\[u=\frac{x^2}{10}-1,\qquad \lambda=\frac{x^2-15x+20}{3x(x-5)},\qquad x>\sqrt{10},\ x\ne5,\]
+each for one $x$; $\lambda>1$ for $\sqrt{10}<x<5$ and $\lambda<\frac13$ for $x>5$.
+\end{lemma}
+\begin{proof} Substitution shows that the bracket in \eqref{bl} vanishes identically on this curve, for $x$ of either sign. For given $u>0$ the bracket is a polynomial in $\lambda$ with leading coefficient $27+9u-18u^2=9(1+u)(3-2u)$. If $u\ne\frac32$ it has two zeros, and they are given by $x=\pm\sqrt{10(1+u)}$. If $u=\frac32$, there is one zero, given by $x=-5$. For $x<-\sqrt{10}$ one finds $\frac13<\lambda<1$. This is excluded. For $x>\sqrt{10}$, $\lambda-1=-2(x^2-10)/(3x(x-5))$ and $\lambda-\frac13=-\frac{10(x-2)}{3x(x-5)}$, which gives the last statement.\end{proof}
+Such a parametrisation, with $u_t=x$, is used in \cite{BKS3}. On the curve, and also at $\lambda=\infty$ with $x=u$, the fixed point equations become four polynomial equations $f_0=f_1=f_2=f_3=0$ (from $\beta_{u_s},\beta_{v_2},\beta_{v_3},\beta_{v_1}$) of degrees $2,3,3,3$ in $(v_1,v_2,v_3)$. The coefficients are integer polynomials in $x$ of degree at most $d$, where $d=9$ at $\lambda=\infty$ and $d=15$ on the curve; common factors that vanish only for $u=0$, and the powers of $x(x-5)$ from the denominator of $\lambda$, are removed. The equations have a simple form,
+\begin{equation}\label{form}f_0=p\,v_1^2+q\,v_1+r,\qquad f_1=a\,v_1+b,\qquad f_2=f_2(v_2,v_3),\end{equation}
+where $p$ depends on $x$ only.
+
+\subsection{The resultant}
+Let $R(x)$ be the resultant of the homogenisations $F_0,\ldots,F_3$ of the four polynomials \cite[Ch.~3]{CLO}. It is a polynomial with integer coefficients in the coefficients of the $F_i$, of degree $27,18,18,18$ in them. So $R$ is an integer polynomial in $x$ of degree at most $81d$.
+\begin{lemma}\label{res}
+{\rm(a)} If $x_0$ is a complex number and $f_0,\ldots,f_3$ have a common zero at $x=x_0$, then $R(x_0)=0$.
+{\rm(b)} Let $F=pb^2-qab+ra^2$ and let $L$ be the coefficient of $v_2^{18}$ in $T(v_2)=\Res_{v_3}(f_2,F)$. If $p\ne0$ and $L\ne0$ at $x$, then $f_0,f_1,f_2$ have $18$ common zeros $P_i$, counted with multiplicity, and $R(x)=\pm(p^6L)^3\prod_{i=1}^{18}f_3(P_i)$ with a sign that does not depend on $x$.
+\end{lemma}
+\begin{proof} (a) is the main property of the resultant: it vanishes if and only if the $F_i$ have a common zero in projective space \cite[Ch.~3, Thm.~2.3]{CLO}. This includes values $x_0$ at which other zeros are at infinity or $a$ vanishes. (b) Poisson's formula \cite[Ch.~3, Thm.~3.4]{CLO} gives $R=\Res(\bar f_0,\bar f_1,\bar f_2)^3\prod f_3(P_i)$, where the bar denotes the part of highest degree, if the first factor is not zero. It remains to compute this factor. The cubic form $\bar f_2(v_2,v_3)$ is a product of three linear forms. The resultant is multiplicative, and for one linear form it is the resultant of the restrictions of $\bar f_0,\bar f_1$ to a line. With a coordinate $t$ on the line $(v_2,v_3)$ these restrictions are $pv_1^2+\bar qv_1t+\bar rt^2$ and $t^2(\bar av_1+\bar bt)$, with resultant $\pm p^2(p\bar b^2-\bar q\bar a\bar b+\bar r\bar a^2)$. The product over the three lines is $\pm p^6\Res(\bar f_2,\bar F)=\pm p^6L$.\end{proof}
+
+\subsection{Proof of Theorem~\ref{FP}}
+\emph{Step 1.} The programs find integer polynomials $Q_\infty$, $Q_{\rm f}$ without multiple zeros and integers $c_\infty,c_{\rm f}\ne0$ with
+\[R=c_\infty\,x^{138}(1+x)^{138}\,Q_\infty(x)\quad(\lambda=\infty),\qquad R=c_{\rm f}\,x^{276}(x^2-10)^{43}(x-2)^{69}\,Q_{\rm f}(x)\quad(\lambda\text{ finite}),\]
+$\deg Q_\infty=285$ and $\deg Q_{\rm f}=511$. The right-hand sides were found by calculation modulo 70 and 110 primes of 62 bits. The identities are then proved independently of this calculation. Two integer polynomials of degree less than $N$ that differ by less than 1 in absolute value at all $N$-th roots of unity are equal, because by Parseval's identity the sum of the squares of the differences of their coefficients is smaller than 1. We take $N=731$ and $N=1216$, both larger than $81d$, and evaluate $R$ at these points with Lemma~\ref{res}(b) in ball arithmetic. The program checks $p\ne0$, $L\ne0$, that $T$ has 18 different zeros, and that the denominators for $v_3$ and $v_1$ do not vanish. The number 731 is odd because $p$ vanishes at $x=-1$ when $\lambda=\infty$.
+
+\emph{Step 2.} The trivial factors have no zero with $x>0$, respectively $x>\sqrt{10}$. $Q_\infty$ has exactly 8 zeros in $(0,\infty)$ and $Q_{\rm f}$ has exactly 5 in $(\sqrt{10},\infty)$, none of them at $x=5$. This is counted twice, with isolating balls for all complex zeros and with Descartes' rule and bisection in integer arithmetic. By Lemma~\ref{res}(a) the parameter $x$ of every fixed point is one of these numbers.
+
+\emph{Step 3.} At each of the $8+5$ zeros $x_0$ the 18 common zeros $P_i$ of $f_0,f_1,f_2$ are enclosed in balls. In each case $f_3\ne0$ at 17 of them. Since $R(x_0)=0$, Lemma~\ref{res}(b) gives $f_3=0$ at the remaining one. It is the only solution at $x_0$, and so it is real. (That there is only one also follows from Step 1. For two different solutions at $x_0$ the product in Lemma~\ref{res}(b) would contain two factors, one from the zeros $P_i$ near each of them, that are analytic in $x$ and vanish at $x_0$. Then $x_0$ would be a multiple zero of $R$, but $Q_\infty$ and $Q_{\rm f}$ have no multiple zeros.) The 13 solutions agree with the printed ones in all printed digits, and for the five on the curve $0<\lambda<\frac13$. A separate program proves the existence of the 13 points with Krawczyk's test in the four variables $(x,v_a)$ and confirms the printed values of $\beta_{\cG}/\cG^2$.\qed
+
+For comparison, \cite{BKS3} estimates the number of complex roots of the full system by B\'ezout's bound $294\,780$ and calls the elimination unfeasible in practice. The form \eqref{form} makes it small.
+
+\section{From A to $\Q$}\label{orb}
+\subsection{Proof of Theorem~\ref{AB}}
+Use $t=-\ln(\lambda-1)$ as parameter, which increases towards the infrared, and $p=1/(\lambda-1)$. In $(p,u,v_a)$ the flow is $p'=p$ and a system for $(u,v_a)$ that depends analytically on $p\ge0$; $p=0$ is $\lambda=\infty$. The steps are carried out in outward rounded interval arithmetic.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{B.} In suitable linear coordinates for $(u,v_a)$ the ball of radius $10^{-7}$ around B is mapped into itself by the flow for all $p\in[0,2^{-36}]$: the logarithmic norm of the linearisation is at most $-6.09$ there, and the field at the centre is smaller than $6.09\cdot10^{-7}$.
+\item \emph{A.} In a block of half width $10^{-7}$ around A, in the plane $p=0$, there are one expanding direction (rate at least $4.94$) and three contracting ones (rate at most $-4.63$), and a cone condition holds. So the unstable manifold of A in this plane is, inside the block, a curve that is a graph over the expanding direction with slope at most $0.002$ \cite{Zg}.
+\item \emph{A to B.} The point where this curve leaves the block, with its uncertainty, is followed by a validated Taylor method of order 12 in the form of Lohner \cite{Lo} until it lies in the ball of step 1, with $p=0$. As the flow in this plane does not depend on $t$, the enclosure is moved along the flow, after each step except in the slow part near B, to a section transversal to the flow. This removes the uncertainty along the trajectory. In this ball all solutions in the plane $p=0$ converge to one fixed point, which is B.
+\item \emph{B to the neighbourhood of $\Q$.} The full ball of step 1, at a value of $p$ just below $2^{-36}$, is followed in the same way, but without the sections, through $\lambda-1=1$, where the variables are changed to $s,sv_a$, down to $s=e^{-84}$. The result is a box with $u_s\in[0.00212555481,0.00212555482]$.
+\item \emph{End.} In suitable linear coordinates the ball of radius $10^{-4}$ around $\Q$ is contracted by the flow for all $\sigma\in[0,e^{-42}]$ (logarithmic norm at most $-0.10$), and it contains the box of step 4.
+\end{enumerate}
+The first two statements of the theorem follow. For the third, let $\Gamma$ be the trajectory of step 3 and consider a trajectory with small $p>0$ that starts close to a point of $\Gamma$. By continuity it enters the ball of step 1 with $p<2^{-36}$, stays there until $p=2^{-36}$, and then belongs to the set of step 4. The trajectories that leave A form its unstable manifold, a surface tangent to the two expanding directions at A (rates $1$ along $p$ and $4.95$). Those on this surface with $p>0$ that leave A close to $\Gamma$ are such trajectories.\qed
+
+In \cite{BKS3} the directions at A are described by an angle $\varphi_A$ with $\varphi_A=\pi/2$ for $\Gamma$. Theorem~\ref{AB} covers an interval of angles next to $\pi/2$ whose length we did not determine. The numerical work there indicates that all angles in $[\delta,\pi/2)$ with a small $\delta$ behave in the same way.
+
+\subsection{Status of the certificates}
+Steps 1 to 4 were done with one interval program, step 5 with another one. The result was compared with the separate numerical integration of Section~\ref{num}: the values of $(u,v_a)$ agree with the certified boxes at nine values of $t$ between $-8$ and $24$ to a relative error of $2\cdot10^{-5}$. The four equations of Section~\ref{fp} are derived by one program, \texttt{gen.py}. After that every part of Theorem~\ref{FP} that needs a computer was done in two ways. For Theorem~\ref{E} there are two programs, which share only the file of coefficients.
+
+\section{Programs and data}
+The programs are in the folder \texttt{programs} of
+\begin{center}\url{https://github.com/arhancanli/quantavane-horava-gravity-flow}\end{center}
+The program \texttt{gen.py} derives the four equations, and \texttt{norm.c}, \texttt{recon.py} and \texttt{prep.py} prepare data that later programs verify. These four have no control of their own. Each of the others contains a control, that is, a wrong input that must be refused or a known case that must come out right, and ends with an explicit line only if all its checks passed. A workflow runs all of them in public.
+\begin{center}\small\begin{tabular}{ll}
+\texttt{cert\_q.py}, \texttt{endpoint\_second.py}&Theorem~\ref{E}, Lemma~\ref{reg}; the second also Theorem~\ref{N}\\
+\texttt{gen.py}, \texttt{norm.c}, \texttt{recon.py}, \texttt{verify\_elim.py}&the four equations, $Q_\infty$ and $Q_{\rm f}$, proof of Step 1\\
+\texttt{count.py}, \texttt{unique.py}, \texttt{lift.py}&Steps 2 and 3\\
+\texttt{prep.py}, \texttt{orbit.cpp}, \texttt{cert\_end.py}&Theorem~\ref{AB}\\
+\texttt{trajectory.py}&the numbers of Sections~\ref{num} and~\ref{valid} (numerical)
+\end{tabular}\end{center}
+
+\emph{The input.} The file \texttt{betas.txt} contains the 3143 coefficients of the polynomials $P_n$, read from the printed appendix of arXiv:2110.14688v1. The reading was repeated with a second, separately written program, without a difference. We could not compare it with the Mathematica notebook that accompanies the paper, and we did not see the journal version. The behaviour at $\lambda\to1$ described here depends on terms quadratic in $v_a$, so this comparison would be useful. Indirect support comes from the 13 fixed points and the values of $\beta_{\cG}$, which come out in all printed digits, from the exponents of $\cG$ at A and B ($-13.69$ and $3.84$), and from the special point with $v=(\frac12,-\frac52,3)$ of \cite{BKS1}.
+
+\section{Earlier work and open questions}
+We have not found an earlier proof that the lists of fixed points are complete, or an earlier description of the end point $Q_\pm$. We looked, on 23 and 24 December 2026, at the papers that cite \cite{BKS1,BKS2,BKS3} according to INSPIRE, at the titles in the arXiv listings gr-qc and hep-th from October to December 2026, at DataCite, Zenodo, HAL, OSF, Crossref, GitHub and Hexagon, and at general web search. Semantic Scholar did not answer our requests, and MathOverflow was not searched. The nearest papers that we saw treat other questions: the infrared instability and static solutions \cite{MRS}, scattering amplitudes \cite{RS}, and a computer-assisted check of a family of backgrounds in projectable Ho\v{r}ava gravity \cite{Ok}. Of \cite{MRS,Ok} we read only the abstracts.
+
+Open are: the size of the basin of $Q_\pm$; whether other end points at $\lambda=1$ attract trajectories; the end $\lambda\to\frac13^-$, where the couplings also grow; and, most important for physics, the effect of relevant operators and of matter. The non-projectable theory is not treated.
+
+\section*{Status of this text}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{Ho} P.~Ho\v{r}ava, Quantum gravity at a Lifshitz point, Phys.\ Rev.\ D 79, 084008 (2009), arXiv:0901.3775.
+\bibitem{BKS1} A.~O.~Barvinsky, A.~V.~Kurov, S.~M.~Sibiryakov, Beta functions of (3+1)-dimensional projectable Ho\v{r}ava gravity, Phys.\ Rev.\ D 105, 044009 (2022), arXiv:2110.14688.
+\bibitem{BKS2} A.~O.~Barvinsky, A.~V.~Kurov, S.~M.~Sibiryakov, Asymptotic freedom in (3+1)-dimensional projectable Ho\v{r}ava gravity: connecting ultraviolet to infrared, Phys.\ Rev.\ D 108, L121503 (2023), arXiv:2310.07841.
+\bibitem{BKS3} A.~O.~Barvinsky, A.~V.~Kurov, S.~M.~Sibiryakov, Renormalization group flow of projectable Ho\v{r}ava gravity in (3+1) dimensions, Phys.\ Rev.\ D 111, 024030 (2025), arXiv:2411.13574.
+\bibitem{RS} J.~I.~Radkovski, S.~M.~Sibiryakov, Scattering amplitudes in high-energy limit of projectable Ho\v{r}ava gravity, Phys.\ Rev.\ D 108, 046017 (2023), arXiv:2306.00102.
+\bibitem{MRS} S.~Mukohyama, J.~Radkovski, S.~Sibiryakov, Space- vs time-dependence in taming the infrared instability of projectable Ho\v{r}ava gravity, arXiv:2604.09400.
+\bibitem{Ok} M.~Okada, Computer-assisted admissibility certification of a predeclared 697-member source-domain family in projectable Ho\v{r}ava gravity, Zenodo record 22852837 (2026).
+\bibitem{CLO} D.~A.~Cox, J.~Little, D.~O'Shea, \emph{Using Algebraic Geometry}, 2nd ed., Springer, 2005.
+\bibitem{Jo} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292.
+\bibitem{Lo} R.~J.~Lohner, Enclosing the solutions of ordinary initial and boundary value problems, in: \emph{Computer Arithmetic}, Teubner, 1987, 255--286.
+\bibitem{Zg} P.~Zgliczy\'nski, Covering relations, cone conditions and the stable manifold theorem, J.\ Differential Equations 246 (2009) 1774--1819.
+\end{thebibliography}
+\end{document}
