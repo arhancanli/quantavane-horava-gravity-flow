@@ -1,6 +1,6 @@
 # The one-loop flow of projectable Hořava gravity in 3+1 dimensions: all its fixed points, and its end at λ = 1
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.0, 30 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Hořava gravity gives up Lorentz invariance at very short distances so that gravity becomes a renormalizable quantum theory. A. O. Barvinsky, A. V. Kurov and S. M. Sibiryakov computed how its couplings change with the momentum scale, at one loop ([arXiv:2110.14688](https://arxiv.org/abs/2110.14688)), and studied this flow numerically ([arXiv:2310.07841](https://arxiv.org/abs/2310.07841), [arXiv:2411.13574](https://arxiv.org/abs/2411.13574)). This work takes their beta functions as printed and proves statements about them, with computer assistance.
 
